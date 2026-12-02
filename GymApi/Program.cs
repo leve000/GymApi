@@ -1,4 +1,7 @@
 
+using GymApi.Models;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymApi
 {
     public class Program
@@ -8,6 +11,7 @@ namespace GymApi
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddDbContext<GymdbContext>(options => options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!));
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
